@@ -1,18 +1,19 @@
-import React from 'react';
+import { Component } from 'react';
+import type { ErrorInfo, PropsWithChildren } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
 
 type BoundaryState = { hasError: boolean };
 
-class AppErrorBoundary extends React.Component<React.PropsWithChildren, BoundaryState> {
+class AppErrorBoundary extends Component<PropsWithChildren, BoundaryState> {
   state: BoundaryState = { hasError: false };
 
   static getDerivedStateFromError(): BoundaryState {
     return { hasError: true };
   }
 
-  componentDidCatch(error: Error, info: React.ErrorInfo) {
+  componentDidCatch(error: Error, info: ErrorInfo) {
     console.error('Wonder World app render error:', error, info.componentStack);
   }
 
