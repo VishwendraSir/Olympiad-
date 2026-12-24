@@ -1,4 +1,4 @@
-import { Component } from 'react';
+import { Component, StrictMode } from 'react';
 import type { ErrorInfo, PropsWithChildren } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
@@ -40,10 +40,18 @@ if (!rootElement) {
   document.body.innerHTML = '<main style="padding:24px;font:16px system-ui">Wonder World could not find its app container. Please reload this page.</main>';
 } else {
   createRoot(rootElement).render(
-    <React.StrictMode>
+    <StrictMode>
       <AppErrorBoundary>
         <App />
       </AppErrorBoundary>
-    </React.StrictMode>,
+    </StrictMode>,
   );
+}
+
+
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/Olympiad-/sw.js', { scope: '/Olympiad-/' })
+      .catch((error) => console.error('Wonder World service worker registration failed:', error));
+  });
 }
