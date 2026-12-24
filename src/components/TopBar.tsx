@@ -9,7 +9,6 @@ import {
   Share2,
   MessageCircle,
   Facebook,
-  Copy,
   Compass,
   Flame,
   Layers,
