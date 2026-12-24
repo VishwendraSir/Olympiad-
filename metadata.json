@@ -1,0 +1,6 @@
+{
+  "name": "Wonder World Bilingual Olympiad",
+  "description": "Bilingual English and Hindi interactive practice app for Class 3 IELO Olympiad covering Vocabulary, Synonyms, Masculine-Feminine, One Word Substitutes, Functional English, and Articles with OMR bubble sheet practice.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
