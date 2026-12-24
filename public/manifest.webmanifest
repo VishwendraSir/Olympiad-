@@ -1,0 +1,22 @@
+{
+  "id": "/Olympiad-/",
+  "name": "Wonder World Bilingual Olympiad",
+  "short_name": "Wonder World",
+  "description": "Bilingual English and Hindi Olympiad practice for Classes 3, 4 and 5.",
+  "lang": "en-IN",
+  "start_url": "/Olympiad-/",
+  "scope": "/Olympiad-/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF8F4",
+  "theme_color": "#0F6B5E",
+  "categories": ["education", "kids"],
+  "icons": [
+    {
+      "src": "/Olympiad-/icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
