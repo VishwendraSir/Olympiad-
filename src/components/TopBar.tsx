@@ -5,6 +5,11 @@ import {
   BookmarkPlus,
   BookOpen,
   ClipboardCheck,
+  Download,
+  Share2,
+  MessageCircle,
+  Facebook,
+  Copy,
   Compass,
   Flame,
   Layers,
@@ -72,6 +77,8 @@ export function TopBar({
   const [wordOffset, setWordOffset] = useState(0);
   const [popoverOpen, setPopoverOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState<any>(null);
+  const [installHint, setInstallHint] = useState(false);
   const popoverRef = useRef<HTMLDivElement>(null);
 
   const baseDailyIdx = useMemo(() => getDailyWordIndex(allWords.length), [allWords.length]);
@@ -82,6 +89,57 @@ export function TopBar({
     gradeTotalCount > 0 ? Math.min(100, Math.round((gradeSolvedCount / gradeTotalCount) * 100)) : 0;
 
   const labelFor = (en: string, hi: string) => (language === 'hi' ? hi : en);
+
+  useEffect(() => {
+    const handleInstallPrompt = (event: Event) => {
+      event.preventDefault();
+      setInstallPrompt(event);
+    };
+    window.addEventListener('beforeinstallprompt', handleInstallPrompt);
+    window.addEventListener('appinstalled', () => {
+      setInstallPrompt(null);
+      setInstallHint(false);
+    });
+    return () => window.removeEventListener('beforeinstallprompt', handleInstallPrompt);
+  }, []);
+
+  const appUrl = 'https://vishwendrasir.github.io/Olympiad-/';
+  const appTitle = 'Wonder World Bilingual Olympiad';
+  const shareText = 'Try Wonder World Bilingual English Olympiad practice for Classes 3, 4 and 5.';
+
+  const handleInstallApp = async () => {
+    if (installPrompt) {
+      await installPrompt.prompt();
+      const choice = await installPrompt.userChoice;
+      if (choice?.outcome === 'accepted') setInstallPrompt(null);
+      return;
+    }
+    setInstallHint(true);
+  };
+
+  const handleShareApp = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: appTitle, text: shareText, url: appUrl });
+        return;
+      } catch (error) {
+        if ((error as Error).name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(appUrl);
+      window.alert(language === 'hi' ? 'ऐप लिंक कॉपी हो गया।' : 'App link copied.');
+    } catch {
+      window.prompt(language === 'hi' ? 'ऐप लिंक कॉपी करें:' : 'Copy app link:', appUrl);
+    }
+  };
+
+  const openSocialShare = (platform: 'whatsapp' | 'facebook') => {
+    const url = platform === 'whatsapp'
+      ? `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + appUrl)}`
+      : `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(appUrl)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
 
   // Subtle scroll elevation so the sticky header feels grounded and executive
   useEffect(() => {
@@ -408,6 +466,52 @@ export function TopBar({
             })}
           </div>
         </div>
+      </div>
+
+      {/* Highlighted app actions: install, share and social sharing */}
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-center gap-2 px-4 pb-3 pt-2 sm:px-6">
+        <button
+          type="button"
+          onClick={handleInstallApp}
+          className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber to-[#D97706] px-4 py-2 text-xs font-extrabold text-white shadow-[0_6px_18px_-7px_rgba(180,95,6,.75)] ring-1 ring-amber/30 transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber"
+        >
+          <Download className="h-4 w-4" />
+          {language === 'hi' ? 'ऐप इंस्टॉल करें' : 'Install App'}
+          <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[9px] uppercase tracking-wide">PWA</span>
+        </button>
+        <button
+          type="button"
+          onClick={handleShareApp}
+          className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-teal px-4 py-2 text-xs font-bold text-white shadow-[0_5px_15px_-7px_rgba(15,107,94,.7)] transition hover:-translate-y-0.5 hover:bg-teal-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
+        >
+          <Share2 className="h-4 w-4" />
+          {language === 'hi' ? 'ऐप शेयर करें' : 'Share App'}
+        </button>
+        <button
+          type="button"
+          onClick={() => openSocialShare('whatsapp')}
+          aria-label="Share on WhatsApp"
+          className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-[#25D366]/35 bg-[#25D366]/10 px-3 py-2 text-xs font-bold text-[#128C4A] transition hover:bg-[#25D366]/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
+        >
+          <MessageCircle className="h-4 w-4" />
+          WhatsApp
+        </button>
+        <button
+          type="button"
+          onClick={() => openSocialShare('facebook')}
+          aria-label="Share on Facebook"
+          className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-[#1877F2]/25 bg-[#1877F2]/10 px-3 py-2 text-xs font-bold text-[#1877F2] transition hover:bg-[#1877F2]/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1877F2]"
+        >
+          <Facebook className="h-4 w-4" />
+          Facebook
+        </button>
+        {installHint && (
+          <p role="status" className="w-full text-center text-[11px] font-medium text-ink-muted">
+            {language === 'hi'
+              ? 'Chrome मेन्यू ⋮ खोलें और “Add to Home screen” या “Install app” चुनें।'
+              : 'Open Chrome menu ⋮ and choose “Add to Home screen” or “Install app”.'}
+          </p>
+        )}
       </div>
 
       {/* Compact mobile navigation row with crisp bottom underline indicator */}
