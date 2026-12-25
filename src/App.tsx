@@ -446,7 +446,7 @@ export default function App() {
         )}
       </div>
 
-      <footer className="mt-10 border-t border-line bg-surface/80 py-5">
+      <footer className="mt-10 border-t border-line bg-surface/90 py-5">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 text-xs text-ink-muted sm:px-6">
           <span>
             {progress.language === 'hi'

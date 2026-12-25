@@ -171,14 +171,14 @@ export function TopBar({
     <header
       className={`sticky top-0 z-40 transition-all duration-200 ${
         isScrolled
-          ? 'bg-surface/95 shadow-[0_10px_28px_-18px_rgba(31,36,33,0.26)] backdrop-blur-md'
-          : 'bg-canvas/92 backdrop-blur-sm'
+          ? 'bg-surface/95 shadow-[0_10px_28px_-18px_rgba(91,33,182,0.3)] backdrop-blur-md'
+          : 'bg-surface/85 backdrop-blur-sm'
       }`}
     >
       {/* Signature top editorial hairline */}
       <div
         aria-hidden="true"
-        className="h-[3px] w-full bg-gradient-to-r from-teal via-teal-dark to-amber"
+        className="h-[3.5px] w-full bg-gradient-to-r from-[#5B21B6] via-[#9333EA] to-[#F97316]"
       />
 
       <div className="mx-auto flex h-[66px] max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
@@ -190,7 +190,7 @@ export function TopBar({
         >
           <span
             aria-hidden="true"
-            className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal to-teal-dark text-white shadow-[0_4px_12px_-4px_rgba(15,107,94,0.55)] ring-1 ring-white/20 transition-transform duration-200 group-hover:-translate-y-0.5"
+            className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#6D28D9] via-[#9333EA] to-[#F97316] text-white shadow-[0_6px_16px_-5px_rgba(109,40,217,0.55)] ring-1 ring-white/25 transition-transform duration-200 group-hover:-translate-y-0.5"
           >
             <svg
               viewBox="0 0 28 28"
@@ -321,7 +321,7 @@ export function TopBar({
                 <div
                   role="dialog"
                   aria-label={language === 'hi' ? 'आज का शब्द' : 'Word of the Day'}
-                  className="animate-card-enter fixed inset-x-4 top-[76px] z-50 rounded-2xl border border-line bg-surface p-4 shadow-[0_20px_50px_-16px_rgba(31,36,33,0.28)] sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2.5 sm:w-[320px] sm:p-5"
+                  className="animate-card-enter fixed inset-x-4 top-[76px] z-50 rounded-2xl border border-line bg-surface p-4 shadow-[0_20px_50px_-16px_rgba(91,33,182,0.28)] sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2.5 sm:w-[320px] sm:p-5"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="text-[11px] font-semibold text-amber">
@@ -565,7 +565,7 @@ export function TopBar({
         className="relative h-[2px] w-full bg-line"
       >
         <div
-          className="h-full bg-gradient-to-r from-teal to-amber transition-all duration-500 ease-out"
+          className="h-full bg-gradient-to-r from-[#6D28D9] via-[#A855F7] to-[#F97316] transition-all duration-500 ease-out"
           style={{ width: `${masteryPct}%` }}
         />
       </div>

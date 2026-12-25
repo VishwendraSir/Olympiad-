@@ -1,4 +1,4 @@
-export type GradeLevel = 3 | 4 | 5;
+export type GradeLevel = 1 | 2 | 3 | 4 | 5;
 
 export type LanguageMode = 'en' | 'hi' | 'both';
 

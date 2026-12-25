@@ -109,7 +109,11 @@ export function sanitizeProgress(raw: unknown): UserProgress {
     practiceMode,
     lastChapterId: typeof obj.lastChapterId === 'number' ? obj.lastChapterId : null,
     activeGrade:
-      obj.activeGrade === 3 || obj.activeGrade === 4 || obj.activeGrade === 5
+      obj.activeGrade === 1 ||
+      obj.activeGrade === 2 ||
+      obj.activeGrade === 3 ||
+      obj.activeGrade === 4 ||
+      obj.activeGrade === 5
         ? (obj.activeGrade as GradeLevel)
         : 3,
   };

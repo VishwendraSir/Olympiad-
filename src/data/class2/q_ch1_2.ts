@@ -1,0 +1,126 @@
+import type { Question } from '../../types';
+import { buildChapterQuestions, type QTuple } from './builder';
+
+const S1 = { en: 'Alphabet, Phonics & Spellings', hi: 'वर्णमाला, ध्वनि और वर्तनी' };
+const S2 = { en: 'Vocabulary & Word Groups', hi: 'शब्दावली और शब्द-समूह' };
+
+const CH1_ITEMS: QTuple[] = [
+  // 1-10: Vowels, Consonants & Alphabetical Order
+  ['Which of these is a VOWEL letter?', 'इनमें से कौन-सा अक्षर स्वर (Vowel) है?', 'E', ['B', 'M', 'T'], 'The five English vowels are A, E, I, O, and U.', 'अंग्रेजी के पाँच स्वर A, E, I, O और U होते हैं।'],
+  ['Which of these is a CONSONANT letter?', 'इनमें से कौन-सा अक्षर व्यंजन (Consonant) है?', 'G', ['A', 'I', 'U'], 'G is a consonant; A, I, and U are vowels.', 'G एक व्यंजन है; A, I और U स्वर हैं।'],
+  ['How many vowels are there in the English alphabet?', 'अंग्रेजी वर्णमाला में कितने स्वर होते हैं?', '5', ['4', '6', '7'], 'There are 5 vowels: A, E, I, O, U.', 'अंग्रेजी में 5 स्वर होते हैं: A, E, I, O, U।'],
+  ['How many letters are in the English alphabet in total?', 'अंग्रेजी वर्णमाला में कुल कितने अक्षर होते हैं?', '26', ['24', '25', '28'], 'There are 26 letters from A to Z.', 'A से Z तक कुल 26 अक्षर होते हैं।'],
+  ['Which word comes FIRST in alphabetical order?', 'वर्णमाला क्रम में कौन-सा शब्द सबसे पहले आएगा?', 'Apple', ['Ball', 'Mango', 'Zebra'], 'A comes before B, M, and Z.', 'वर्णमाला में A अक्षर B, M और Z से पहले आता है।'],
+  ['Which word comes LAST in alphabetical order?', 'वर्णमाला क्रम में कौन-सा शब्द सबसे बाद में आएगा?', 'Water', ['Cup', 'Lamp', 'Star'], 'W comes after C, L, and S.', 'W अक्षर C, L और S के बाद आता है।'],
+  ['Which letter comes right AFTER "P" in the alphabet?', 'वर्णमाला में "P" के ठीक बाद कौन-सा अक्षर आता है?', 'Q', ['O', 'R', 'N'], 'In alphabetical order: O, P, Q, R.', 'वर्णमाला क्रम में P के बाद Q आता है।'],
+  ['Which letter comes right BEFORE "M" in the alphabet?', 'वर्णमाला में "M" से ठीक पहले कौन-सा अक्षर आता है?', 'L', ['K', 'N', 'O'], 'In alphabetical order: K, L, M, N.', 'वर्णमाला क्रम में M से पहले L आता है।'],
+  ['How many vowels are in the word "ORANGE"?', '"ORANGE" शब्द में कितने स्वर (vowels) हैं?', '3', ['1', '2', '4'], 'The vowels in O-R-A-N-G-E are O, A, and E (3 vowels).', 'ORANGE में O, A और E कुल 3 स्वर हैं।'],
+  ['Which word begins with a consonant?', 'कौन-सा शब्द व्यंजन (consonant) से शुरू होता है?', 'Pencil', ['Igloo', 'Ant', 'Owl'], '"Pencil" starts with P, which is a consonant.', '"Pencil" अक्षर P (व्यंजन) से शुरू होता है।'],
+  // 11-20: Rhyming Words & Phonics Sounds
+  ['Choose the word that rhymes with "CAT".', '"CAT" का तुकांत (rhyming) शब्द चुनिए।', 'Hat', ['Dog', 'Cup', 'Pen'], '"Cat" and "Hat" both end with the "-at" sound.', '"Cat" और "Hat" दोनों "-at" ध्वनि पर समाप्त होते हैं।'],
+  ['Choose the word that rhymes with "SUN".', '"SUN" का तुकांत शब्द चुनिए।', 'Fun', ['Sit', 'Sad', 'Man'], '"Sun" and "Fun" share the "-un" ending sound.', '"Sun" और "Fun" दोनों में "-un" की समान ध्वनि है।'],
+  ['Choose the word that rhymes with "CAKE".', '"CAKE" का तुकांत शब्द चुनिए।', 'Lake', ['Car', 'Cow', 'Kite'], '"Cake" and "Lake" both end with "-ake".', '"Cake" और "Lake" दोनों "-ake" पर खत्म होते हैं।'],
+  ['Choose the word that rhymes with "STAR".', '"STAR" का तुकांत शब्द चुनिए।', 'Car', ['Sun', 'Sit', 'Step'], '"Star" and "Car" share the "-ar" sound.', '"Star" और "Car" दोनों में "-ar" ध्वनि है।'],
+  ['Choose the word that rhymes with "BOOK".', '"BOOK" का तुकांत शब्द चुनिए।', 'Cook', ['Boot', 'Back', 'Ball'], '"Book" and "Cook" both end with the "-ook" sound.', '"Book" और "Cook" तुकांत शब्द हैं।'],
+  ['Choose the word that rhymes with "TREE".', '"TREE" का तुकांत शब्द चुनिए।', 'Bee', ['Train', 'Top', 'Toy'], '"Tree" and "Bee" share the long "ee" sound.', '"Tree" और "Bee" दोनों में "ई" की समान ध्वनि है।'],
+  ['Choose the word that rhymes with "RAIN".', '"RAIN" का तुकांत शब्द चुनिए।', 'Train', ['Run', 'Ring', 'Red'], '"Rain" and "Train" both end with "-ain".', '"Rain" और "Train" दोनों "-ain" से समाप्त होते हैं।'],
+  ['Choose the word that rhymes with "MOON".', '"MOON" का तुकांत शब्द चुनिए।', 'Spoon', ['Man', 'Map', 'Mug'], '"Moon" and "Spoon" both end with "-oon".', '"Moon" और "Spoon" में "-oon" ध्वनि है।'],
+  ['Choose the word that rhymes with "BELL".', '"BELL" का तुकांत शब्द चुनिए।', 'Well', ['Ball', 'Bat', 'Boy'], '"Bell" and "Well" both end with "-ell".', '"Bell" और "Well" तुकांत शब्द हैं।'],
+  ['Which word starts with the "SH" sound?', 'कौन-सा शब्द "SH" ध्वनि से शुरू होता है?', 'Ship', ['Sun', 'Chalk', 'Cat'], '"Ship" begins with the digraph "sh".', '"Ship" शब्द "sh" ध्वनि से शुरू होता है।'],
+  // 21-30: Correct Spellings
+  ['Choose the word with the CORRECT spelling.', 'सही वर्तनी वाला शब्द चुनिए।', 'School', ['Schol', 'Skool', 'Shcool'], 'The correct spelling is S-C-H-O-O-L.', 'सही वर्तनी S-C-H-O-O-L (विद्यालय) है।'],
+  ['Choose the word with the CORRECT spelling.', 'सही वर्तनी वाला शब्द चुनिए।', 'Friend', ['Freind', 'Frend', 'Frind'], 'Remember "i before e" in F-R-I-E-N-D.', 'सही वर्तनी F-R-I-E-N-D (मित्र) है।'],
+  ['Choose the word with the CORRECT spelling.', 'सही वर्तनी वाला शब्द चुनिए।', 'Flower', ['Flwer', 'Flowar', 'Flourw'], 'The correct spelling is F-L-O-W-E-R.', 'सही वर्तनी F-L-O-W-E-R (फूल) है।'],
+  ['Choose the word with the CORRECT spelling.', 'सही वर्तनी वाला शब्द चुनिए।', 'Banana', ['Bananna', 'Bannana', 'Banaana'], 'Banana has three "a"s and two "n"s: B-A-N-A-N-A.', 'सही वर्तनी B-A-N-A-N-A (केला) है।'],
+  ['Choose the word with the CORRECT spelling.', 'सही वर्तनी वाला शब्द चुनिए।', 'Rabbit', ['Rabit', 'Rabbet', 'Rabbitt'], 'Rabbit has double "b": R-A-B-B-I-T.', 'सही वर्तनी R-A-B-B-I-T (खरगोश) है।'],
+  ['Choose the word with the CORRECT spelling.', 'सही वर्तनी वाला शब्द चुनिए।', 'Morning', ['Mornng', 'Morining', 'Moorning'], 'The correct spelling is M-O-R-N-I-N-G.', 'सही वर्तनी M-O-R-N-I-N-G (सुबह) है।'],
+  ['Choose the word with the CORRECT spelling.', 'सही वर्तनी वाला शब्द चुनिए।', 'Window', ['Wndow', 'Windoe', 'Windo'], 'The correct spelling is W-I-N-D-O-W.', 'सही वर्तनी W-I-N-D-O-W (खिड़की) है।'],
+  ['Choose the word with the CORRECT spelling.', 'सही वर्तनी वाला शब्द चुनिए।', 'Teacher', ['Techer', 'Teachr', 'Teecher'], 'The correct spelling is T-E-A-C-H-E-R.', 'सही वर्तनी T-E-A-C-H-E-R (शिक्षक) है।'],
+  ['Choose the word with the CORRECT spelling.', 'सही वर्तनी वाला शब्द चुनिए।', 'Butter', ['Buter', 'Buttar', 'Buetter'], 'Butter has double "t": B-U-T-T-E-R.', 'सही वर्तनी B-U-T-T-E-R (मक्खन) है।'],
+  ['Choose the word with the CORRECT spelling.', 'सही वर्तनी वाला शब्द चुनिए।', 'Garden', ['Gardin', 'Gardan', 'Gardn'], 'The correct spelling is G-A-R-D-E-N.', 'सही वर्तनी G-A-R-D-E-N (बगीचा) है।'],
+  // 31-40: Missing Letters & Silent Letters
+  ['Fill in the missing vowel: "T _ G E R" (a striped wild cat).', 'छूटा हुआ स्वर भरिए: "T _ G E R"', 'I', ['A', 'O', 'U'], 'T-I-G-E-R spells tiger.', 'सही शब्द TIGER (बाघ) बनता है।'],
+  ['Fill in the missing vowel: "C H _ I R" (we sit on it).', 'छूटा हुआ स्वर भरिए: "C H _ I R"', 'A', ['E', 'O', 'U'], 'C-H-A-I-R spells chair.', 'सही शब्द CHAIR (कुर्सी) बनता है।'],
+  ['Fill in the missing vowel: "S P _ O N" (used to eat soup).', 'छूटा हुआ स्वर भरिए: "S P _ O N"', 'O', ['A', 'E', 'I'], 'S-P-O-O-N spells spoon.', 'सही शब्द SPOON (चम्मच) बनता है।'],
+  ['Fill in the missing letter: "M _ N G O" (sweet summer fruit).', 'छूटा हुआ अक्षर भरिए: "M _ N G O"', 'A', ['E', 'I', 'U'], 'M-A-N-G-O spells mango.', 'सही शब्द MANGO (आम) बनता है।'],
+  ['Fill in the missing letter: "C L _ C K" (shows the time).', 'छूटा हुआ अक्षर भरिए: "C L _ C K"', 'O', ['A', 'E', 'U'], 'C-L-O-C-K spells clock.', 'सही शब्द CLOCK (घड़ी) बनता है।'],
+  ['Which letter is SILENT in the word "KNIFE"?', '"KNIFE" शब्द में कौन-सा अक्षर शांत (silent) है?', 'K', ['N', 'F', 'I'], 'We say "nife", so the letter K is silent.', '"KNIFE" बोलते समय K का उच्चारण नहीं होता।'],
+  ['Which letter is SILENT in the word "COMB"?', '"COMB" शब्द में कौन-सा अक्षर शांत (silent) है?', 'B', ['C', 'O', 'M'], 'We say "kohm", so the letter B at the end is silent.', '"COMB" (कंघी) में अंतिम अक्षर B शांत रहता है।'],
+  ['Which letter is SILENT in the word "LAMB"?', '"LAMB" शब्द में कौन-सा अक्षर शांत (silent) है?', 'B', ['L', 'A', 'M'], 'The letter B is silent at the end of "lamb".', '"LAMB" (मेमना) में B शांत होता है।'],
+  ['Choose the word with a WRONG spelling.', 'गलत वर्तनी वाला शब्द चुनिए।', 'Elefant', ['Lion', 'Tiger', 'Zebra'], 'The correct spelling is "Elephant", not "Elefant".', 'सही वर्तनी "Elephant" (हाथी) है।'],
+  ['Choose the word with a WRONG spelling.', 'गलत वर्तनी वाला शब्द चुनिए।', 'Watar', ['Milk', 'Juice', 'Honey'], 'The correct spelling is "Water", not "Watar".', 'सही वर्तनी "Water" (पानी) है।'],
+  // 41-50: Unscrambled Words & Spelling Rules
+  ['Unscramble the letters to make a fruit: "P A P L E".', 'अक्षरों को जोड़कर फल का नाम बनाएँ: "P A P L E"', 'APPLE', ['PEARL', 'PAPER', 'MAPLE'], 'Rearranging P-A-P-L-E gives the fruit APPLE.', 'सही फल का नाम APPLE (सेब) है।'],
+  ['Unscramble the letters to make a colour: "E R G N E".', 'अक्षरों को जोड़कर रंग का नाम बनाएँ: "E R G N E"', 'GREEN', ['GREAT', 'GREY', 'GRAIN'], 'Rearranging E-R-G-N-E gives GREEN.', 'सही रंग का नाम GREEN (हरा) है।'],
+  ['Unscramble the letters to make a pet: "Y P P U P".', 'अक्षरों को जोड़कर पालतू जानवर का नाम बनाएँ: "Y P P U P"', 'PUPPY', ['POPPY', 'HAPPY', 'SUNNY'], 'Rearranging Y-P-P-U-P gives PUPPY.', 'सही शब्द PUPPY (पिल्ला) है।'],
+  ['Unscramble the letters to make something in the sky: "N O M O".', 'आसमान में दिखने वाली चीज़ बनाएँ: "N O M O"', 'MOON', ['NOON', 'SOON', 'ROOM'], 'Rearranging N-O-M-O gives MOON.', 'सही शब्द MOON (चाँद) है।'],
+  ['Unscramble the letters to make a meal: "D A E R B".', 'खाने की चीज़ का नाम बनाएँ: "D A E R B"', 'BREAD', ['BOARD', 'BEARD', 'BREAK'], 'Rearranging D-A-E-R-B gives BREAD.', 'सही शब्द BREAD (ब्रेड) है।'],
+  ['Which word starts with the "CH" sound?', 'कौन-सा शब्द "CH" ध्वनि से शुरू होता है?', 'Chair', ['Cat', 'Cake', 'Cup'], '"Chair" starts with the "ch" sound.', '"Chair" (कुर्सी) शब्द "ch" ध्वनि से शुरू होता है।'],
+  ['Which pair contains ONLY vowels?', 'किस जोड़े में केवल स्वर (vowels) हैं?', 'I and U', ['B and E', 'O and P', 'A and T'], 'Both I and U are vowels.', 'I और U दोनों अंग्रेजी के स्वर हैं।'],
+  ['Which word has DOUBLE "L" in the spelling?', 'किस शब्द की वर्तनी में दो बार "L" आता है?', 'Ball', ['Bowl', 'Boat', 'Belt'], 'B-A-L-L has double "L".', '"Ball" की वर्तनी में दो बार L आता है।'],
+  ['Choose the word with the CORRECT spelling.', 'सही वर्तनी वाला शब्द चुनिए।', 'Umbrella', ['Umbrela', 'Umbralla', 'Umberella'], 'Umbrella has double "L": U-M-B-R-E-L-L-A.', 'सही वर्तनी U-M-B-R-E-L-L-A (छाता) है।'],
+  ['Which word comes SECOND in alphabetical order: "Dog, Ant, Cat, Bird"?', 'वर्णमाला क्रम में दूसरा शब्द कौन-सा होगा: "Dog, Ant, Cat, Bird"?', 'Bird', ['Ant', 'Cat', 'Dog'], 'The alphabetical order is Ant, Bird, Cat, Dog.', 'सही क्रम: Ant, Bird, Cat, Dog।'],
+];
+
+const CH2_ITEMS: QTuple[] = [
+  // 1-10: Odd One Out
+  ['Find the ODD one out.', 'इनमें से अलग (बेमेल) शब्द चुनिए।', 'Chair', ['Mango', 'Apple', 'Banana'], 'Mango, apple, and banana are fruits; chair is furniture.', 'आम, सेब और केला फल हैं; कुर्सी फर्नीचर है।', { Chair: 'कुर्सी', Mango: 'आम', Apple: 'सेब', Banana: 'केला' }],
+  ['Find the ODD one out (animals).', 'अलग शब्द चुनिए (जानवर)।', 'Rose', ['Lion', 'Tiger', 'Bear'], 'Lion, tiger, and bear are animals; rose is a flower.', 'शेर, बाघ और भालू जानवर हैं; गुलाब एक फूल है।', { Rose: 'गुलाब', Lion: 'शेर', Tiger: 'बाघ', Bear: 'भालू' }],
+  ['Find the ODD one out (colours).', 'अलग शब्द चुनिए (रंग)।', 'Spoon', ['Red', 'Blue', 'Green'], 'Red, blue, and green are colours; spoon is a utensil.', 'लाल, नीला और हरा रंग हैं; चम्मच बर्तन है।', { Spoon: 'चम्मच', Red: 'लाल', Blue: 'नीला', Green: 'हरा' }],
+  ['Find the ODD one out (vegetables).', 'अलग शब्द चुनिए (सब्ज़ियाँ)।', 'Grapes', ['Potato', 'Carrot', 'Onion'], 'Potato, carrot, and onion are vegetables; grapes are a fruit.', 'आलू, गाजर और प्याज़ सब्ज़ियाँ हैं; अंगूर फल है।', { Grapes: 'अंगूर', Potato: 'आलू', Carrot: 'गाजर', Onion: 'प्याज़' }],
+  ['Find the ODD one out (school things).', 'अलग शब्द चुनिए (स्कूल की चीज़ें)।', 'Pillow', ['Pencil', 'Eraser', 'Ruler'], 'Pencil, eraser, and ruler are stationery; pillow is used on a bed.', 'पेंसिल, रबर और स्केल स्कूल की चीज़ें हैं; तकिया बिस्तर पर होता है।', { Pillow: 'तकिया', Pencil: 'पेंसिल', Eraser: 'रबर', Ruler: 'स्केल' }],
+  ['Find the ODD one out (birds).', 'अलग शब्द चुनिए (पक्षी)।', 'Cow', ['Sparrow', 'Parrot', 'Crow'], 'Sparrow, parrot, and crow are birds; cow is an animal.', 'गौरैया, तोता और कौआ पक्षी हैं; गाय जानवर है।', { Cow: 'गाय', Sparrow: 'गौरैया', Parrot: 'तोता', Crow: 'कौआ' }],
+  ['Find the ODD one out (vehicles).', 'अलग शब्द चुनिए (वाहन)।', 'Bottle', ['Car', 'Train', 'Bus'], 'Car, train, and bus are vehicles; bottle holds water.', 'कार, ट्रेन और बस वाहन हैं; बोतल पानी के लिए होती है।', { Bottle: 'बोतल', Car: 'कार', Train: 'ट्रेन', Bus: 'बस' }],
+  ['Find the ODD one out (body parts).', 'अलग शब्द चुनिए (शरीर के अंग)।', 'Shirt', ['Eyes', 'Nose', 'Ears'], 'Eyes, nose, and ears are body parts; shirt is clothing.', 'आँख, नाक और कान शरीर के अंग हैं; शर्ट कपड़ा है।', { Shirt: 'शर्ट', Eyes: 'आँखें', Nose: 'नाक', Ears: 'कान' }],
+  ['Find the ODD one out (shapes).', 'अलग शब्द चुनिए (आकार)।', 'Plate', ['Circle', 'Square', 'Triangle'], 'Circle, square, and triangle are shapes; plate is an object.', 'गोला, वर्ग और त्रिभुज आकार हैं; प्लेट एक बर्तन है।', { Plate: 'प्लेट', Circle: 'गोला', Square: 'वर्ग', Triangle: 'त्रिभुज' }],
+  ['Find the ODD one out (drinks).', 'अलग शब्द चुनिए (पेय पदार्थ)।', 'Brick', ['Milk', 'Water', 'Juice'], 'Milk, water, and juice are drinks; brick is used to build walls.', 'दूध, पानी और जूस पेय पदार्थ हैं; ईंट दीवार बनाने के काम आती है।', { Brick: 'ईंट', Milk: 'दूध', Water: 'पानी', Juice: 'जूस' }],
+  // 11-20: Body Parts & Senses
+  ['Which body part do we use to SMELL a flower?', 'फूल की खुशबू सूँघने के लिए हम किस अंग का उपयोग करते हैं?', 'Nose', ['Ear', 'Hand', 'Foot'], 'We smell things with our nose.', 'हम अपनी नाक से सूँघते हैं।', { Nose: 'नाक', Ear: 'कान', Hand: 'हाथ', Foot: 'पैर' }],
+  ['Which body part helps us HEAR music?', 'संगीत सुनने में कौन-सा अंग मदद करता है?', 'Ears', ['Eyes', 'Teeth', 'Knees'], 'We hear sounds with our ears.', 'हम कानों से सुनते हैं।', { Ears: 'कान', Eyes: 'आँखें', Teeth: 'दाँत', Knees: 'घुटने' }],
+  ['Which body part helps us SEE a rainbow?', 'इंद्रधनुष देखने में कौन-सा अंग मदद करता है?', 'Eyes', ['Nose', 'Tongue', 'Fingers'], 'We see with our eyes.', 'हम आँखों से देखते हैं।', { Eyes: 'आँखें', Nose: 'नाक', Tongue: 'जीभ', Fingers: 'उंगलियाँ' }],
+  ['Which body part helps us TASTE sweet ice cream?', 'आइसक्रीम का स्वाद चखने में कौन-सा अंग मदद करता है?', 'Tongue', ['Elbow', 'Hair', 'Chin'], 'We taste food with our tongue.', 'हम जीभ से स्वाद लेते हैं।', { Tongue: 'जीभ', Elbow: 'कोहनी', Hair: 'बाल', Chin: 'ठुड्डी' }],
+  ['Which part of the body do we brush every morning?', 'हम हर सुबह शरीर के किस हिस्से को ब्रश करते हैं?', 'Teeth', ['Ears', 'Nose', 'Toes'], 'We brush our teeth to keep them clean and healthy.', 'हम अपने दाँतों को साफ रखने के लिए ब्रश करते हैं।', { Teeth: 'दाँत', Ears: 'कान', Nose: 'नाक', Toes: 'पैर की उंगलियाँ' }],
+  ['How many fingers (including thumbs) are on both hands together?', 'दोनों हाथों में मिलाकर कुल कितनी उंगलियाँ होती हैं?', '10', ['5', '8', '12'], 'Each hand has 5 fingers, so 5 + 5 = 10.', 'हर हाथ में 5 उंगलियाँ होती हैं, कुल 10।'],
+  ['Which part connects your head to your body?', 'कौन-सा हिस्सा आपके सिर को शरीर से जोड़ता है?', 'Neck', ['Knee', 'Ankle', 'Wrist'], 'The neck joins the head to the rest of the body.', 'गर्दन (neck) सिर को शरीर से जोड़ती है।', { Neck: 'गर्दन', Knee: 'घुटना', Ankle: 'टखना', Wrist: 'कलाई' }],
+  ['We kick a football with our ___.', 'हम फुटबॉल को अपने ___ से मारते हैं।', 'Foot', ['Ear', 'Nose', 'Chin'], 'We use our foot to kick a ball.', 'हम पैर से फुटबॉल को किक मारते हैं।', { Foot: 'पैर', Ear: 'कान', Nose: 'नाक', Chin: 'ठुड्डी' }],
+  ['We hold a pencil with our ___.', 'हम पेंसिल अपने ___ से पकड़ते हैं।', 'Fingers', ['Toes', 'Elbows', 'Shoulders'], 'We hold a pencil with our fingers to write.', 'लिखने के लिए हम उंगलियों से पेंसिल पकड़ते हैं।', { Fingers: 'उंगलियाँ', Toes: 'पैर की उंगलियाँ', Elbows: 'कोहनियाँ', Shoulders: 'कंधे' }],
+  ['Our ___ helps us feel if water is hot or cold.', 'हमारी ___ से हमें पानी के गर्म या ठंडे होने का पता चलता है।', 'Skin', ['Nail', 'Tooth', 'Hair'], 'Skin is our sense organ for touch.', 'त्वचा (skin) स्पर्श महसूस कराती है।', { Skin: 'त्वचा', Nail: 'नाखून', Tooth: 'दाँत', Hair: 'बाल' }],
+  // 21-30: Days, Months & Seasons
+  ['How many days are there in a week?', 'एक सप्ताह में कितने दिन होते हैं?', '7', ['5', '6', '8'], 'There are 7 days from Monday to Sunday.', 'सोमवार से रविवार तक सप्ताह में 7 दिन होते हैं।'],
+  ['Which day comes right AFTER Monday?', 'सोमवार के ठीक बाद कौन-सा दिन आता है?', 'Tuesday', ['Sunday', 'Wednesday', 'Friday'], 'The week goes Monday, Tuesday, Wednesday...', 'सोमवार के बाद मंगलवार (Tuesday) आता है।', { Tuesday: 'मंगलवार', Sunday: 'रविवार', Wednesday: 'बुधवार', Friday: 'शुक्रवार' }],
+  ['Which day comes right BEFORE Sunday?', 'रविवार से ठीक पहले कौन-सा दिन आता है?', 'Saturday', ['Monday', 'Friday', 'Tuesday'], 'Saturday comes just before Sunday.', 'रविवार से पहले शनिवार (Saturday) आता है।', { Saturday: 'शनिवार', Monday: 'सोमवार', Friday: 'शुक्रवार', Tuesday: 'मंगलवार' }],
+  ['How many months are there in one year?', 'एक साल में कितने महीने होते हैं?', '12', ['10', '11', '14'], 'There are 12 months from January to December.', 'जनवरी से दिसंबर तक साल में 12 महीने होते हैं।'],
+  ['Which is the FIRST month of the year?', 'साल का पहला महीना कौन-सा है?', 'January', ['March', 'May', 'December'], 'January is the first month of the calendar year.', 'जनवरी साल का पहला महीना है।', { January: 'जनवरी', March: 'मार्च', May: 'मई', December: 'दिसंबर' }],
+  ['Which is the LAST month of the year?', 'साल का आखिरी महीना कौन-सा है?', 'December', ['January', 'October', 'June'], 'December is the twelfth and last month.', 'दिसंबर साल का बारहवाँ और आखिरी महीना है।', { December: 'दिसंबर', January: 'जनवरी', October: 'अक्टूबर', June: 'जून' }],
+  ['In which season do we wear woollen sweaters and caps?', 'हम किस मौसम में ऊनी स्वेटर और टोपी पहनते हैं?', 'Winter', ['Summer', 'Rainy', 'Spring'], 'We wear warm woollen clothes in winter.', 'सर्दियों (Winter) में हम गर्म ऊनी कपड़े पहनते हैं।', { Winter: 'सर्दी', Summer: 'गर्मी', Rainy: 'बरसात', Spring: 'वसंत' }],
+  ['In which season do we use umbrellas and raincoats?', 'हम किस मौसम में छाता और रेनकोट इस्तेमाल करते हैं?', 'Rainy', ['Winter', 'Summer', 'Autumn'], 'Umbrellas and raincoats keep us dry in the rainy season.', 'बरसात के मौसम में हम छाता और रेनकोट लेते हैं।', { Rainy: 'बरसात', Winter: 'सर्दी', Summer: 'गर्मी', Autumn: 'पतझड़' }],
+  ['Which month comes right AFTER April?', 'अप्रैल के ठीक बाद कौन-सा महीना आता है?', 'May', ['March', 'June', 'July'], 'April is followed by May.', 'अप्रैल के बाद मई (May) आता है।', { May: 'मई', March: 'मार्च', June: 'जून', July: 'जुलाई' }],
+  ['In which season do flowers bloom and weather feel pleasant?', 'किस मौसम में फूल खिलते हैं और मौसम सुहावना रहता है?', 'Spring', ['Winter', 'Summer', 'Monsoon'], 'Spring brings blooming flowers and gentle weather.', 'वसंत ऋतु (Spring) में फूल खिलते हैं।', { Spring: 'वसंत', Winter: 'सर्दी', Summer: 'गर्मी', Monsoon: 'मानसून' }],
+  // 31-40: Community Helpers & Places
+  ['Who treats us when we are sick?', 'जब हम बीमार पड़ते हैं तो हमारा इलाज कौन करता है?', 'Doctor', ['Tailor', 'Barber', 'Driver'], 'A doctor checks patients and gives medicine.', 'डॉक्टर बीमार लोगों का इलाज करते हैं।', { Doctor: 'डॉक्टर', Tailor: 'दर्जी', Barber: 'नाई', Driver: 'चालक' }],
+  ['Who teaches children in school?', 'स्कूल में बच्चों को कौन पढ़ाता है?', 'Teacher', ['Chef', 'Pilot', 'Farmer'], 'A teacher helps students learn in a classroom.', 'शिक्षक स्कूल में बच्चों को पढ़ाते हैं।', { Teacher: 'शिक्षक', Chef: 'रसोइया', Pilot: 'पायलट', Farmer: 'किसान' }],
+  ['Who grows crops and vegetables on a farm?', 'खेतों में फसलें और सब्ज़ियाँ कौन उगाता है?', 'Farmer', ['Painter', 'Baker', 'Singer'], 'A farmer works in the fields to grow our food.', 'किसान हमारे लिए अनाज और सब्ज़ियाँ उगाता है।', { Farmer: 'किसान', Painter: 'चित्रकार', Baker: 'बेकर', Singer: 'गायक' }],
+  ['Who stitches our clothes?', 'हमारे कपड़े कौन सिलता है?', 'Tailor', ['Cobbler', 'Plumber', 'Nurse'], 'A tailor stitches shirts, dresses, and trousers.', 'दर्जी हमारे कपड़े सिलता है।', { Tailor: 'दर्जी', Cobbler: 'मोची', Plumber: 'प्लंबर', Nurse: 'नर्स' }],
+  ['Who mends our torn shoes?', 'हमारे फटे जूते कौन ठीक करता है?', 'Cobbler', ['Carpenter', 'Postman', 'Doctor'], 'A cobbler repairs shoes and sandals.', 'मोची जूते-चप्पल की मरम्मत करता है।', { Cobbler: 'मोची', Carpenter: 'बढ़ई', Postman: 'डाकिया', Doctor: 'डॉक्टर' }],
+  ['Who brings letters and parcels to our home?', 'हमारे घर चिट्ठियाँ और पार्सल कौन लाता है?', 'Postman', ['Fireman', 'Pilot', 'Chef'], 'A postman delivers mail to homes.', 'डाकिया चिट्ठियाँ और पार्सल पहुँचाता है।', { Postman: 'डाकिया', Fireman: 'दमकलकर्मी', Pilot: 'पायलट', Chef: 'रसोइया' }],
+  ['Who makes wooden tables and chairs?', 'लकड़ी की मेज़ और कुर्सियाँ कौन बनाता है?', 'Carpenter', ['Dentist', 'Driver', 'Sailor'], 'A carpenter makes furniture out of wood.', 'बढ़ई लकड़ी से फर्नीचर बनाता है।', { Carpenter: 'बढ़ई', Dentist: 'दंत चिकित्सक', Driver: 'चालक', Sailor: 'नाविक' }],
+  ['Who puts out dangerous fires?', 'खतरनाक आग को कौन बुझाता है?', 'Firefighter', ['Baker', 'Gardener', 'Tailor'], 'A firefighter uses water hoses to put out fires.', 'दमकलकर्मी (Firefighter) आग बुझाते हैं।', { Firefighter: 'दमकलकर्मी', Baker: 'बेकर', Gardener: 'माली', Tailor: 'दर्जी' }],
+  ['Where do we go to borrow storybooks quietly?', 'हम कहानी की किताबें उधार लेने कहाँ जाते हैं?', 'Library', ['Kitchen', 'Park', 'Market'], 'A library has many books we can read and borrow.', 'पुस्तकालय (Library) से हम किताबें पढ़ और उधार ले सकते हैं।', { Library: 'पुस्तकालय', Kitchen: 'रसोई', Park: 'पार्क', Market: 'बाज़ार' }],
+  ['Where do aeroplanes land and take off?', 'हवाई जहाज़ कहाँ उतरते और उड़ान भरते हैं?', 'Airport', ['Hospital', 'Bakery', 'Bank'], 'Aeroplanes arrive and depart at an airport.', 'हवाई अड्डे (Airport) से हवाई जहाज़ उड़ते और उतरते हैं।', { Airport: 'हवाई अड्डा', Hospital: 'अस्पताल', Bakery: 'बेकरी', Bank: 'बैंक' }],
+  // 41-50: Shapes, Colours & Everyday Objects
+  ['What is the shape of a wheel or a coin?', 'पहिये या सिक्के का आकार कैसा होता है?', 'Circle', ['Square', 'Triangle', 'Star'], 'A wheel and coin are round like a circle.', 'पहिया और सिक्का गोल (Circle) होते हैं।', { Circle: 'गोला', Square: 'वर्ग', Triangle: 'त्रिभुज', Star: 'तारा' }],
+  ['How many sides does a triangle have?', 'एक त्रिभुज (Triangle) की कितनी भुजाएँ होती हैं?', '3', ['2', '4', '5'], '"Tri" means three, so a triangle has 3 sides.', 'त्रिभुज की 3 भुजाएँ होती हैं।'],
+  ['How many equal sides does a square have?', 'एक वर्ग (Square) की कितनी बराबर भुजाएँ होती हैं?', '4', ['3', '5', '6'], 'A square has 4 equal straight sides.', 'वर्ग की 4 बराबर भुजाएँ होती हैं।'],
+  ['What colour is a ripe lemon?', 'पके हुए नींबू का रंग कैसा होता है?', 'Yellow', ['Purple', 'Black', 'Pink'], 'A ripe lemon is bright yellow.', 'पका नींबू पीला (Yellow) होता है।', { Yellow: 'पीला', Purple: 'बैंगनी', Black: 'काला', Pink: 'गुलाबी' }],
+  ['What colour is the clear sky on a sunny day?', 'धूप वाले दिन साफ आसमान का रंग कैसा होता है?', 'Blue', ['Brown', 'Orange', 'Grey'], 'The daytime clear sky looks blue.', 'साफ आसमान नीला (Blue) दिखाई देता है।', { Blue: 'नीला', Brown: 'भूरा', Orange: 'नारंगी', Grey: 'स्लेटी' }],
+  ['Which object is used to cut paper?', 'कागज़ काटने के लिए क्या इस्तेमाल किया जाता है?', 'Scissors', ['Spoon', 'Comb', 'Soap'], 'Scissors have sharp blades to cut paper.', 'कैंची (Scissors) से कागज़ काटा जाता है।', { Scissors: 'कैंची', Spoon: 'चम्मच', Comb: 'कंघी', Soap: 'साबुन' }],
+  ['Which vehicle runs on iron rails?', 'कौन-सा वाहन लोहे की पटरियों पर चलता है?', 'Train', ['Boat', 'Cycle', 'Aeroplane'], 'A train runs on railway tracks.', 'रेलगाड़ी (Train) पटरियों पर चलती है।', { Train: 'रेलगाड़ी', Boat: 'नाव', Cycle: 'साइकिल', Aeroplane: 'हवाई जहाज़' }],
+  ['Which vehicle sails on water?', 'कौन-सा वाहन पानी पर तैरता/चलता है?', 'Ship', ['Bus', 'Scooter', 'Truck'], 'A ship travels on oceans, seas, and rivers.', 'जहाज़ (Ship) पानी में चलता है।', { Ship: 'जहाज़', Bus: 'बस', Scooter: 'स्कूटर', Truck: 'ट्रक' }],
+  ['Which fruit is known as the "King of Fruits" in India?', 'भारत में किस फल को "फलों का राजा" कहा जाता है?', 'Mango', ['Plum', 'Cherry', 'Pear'], 'Mango is loved for its sweet taste and called the king of fruits.', 'आम (Mango) को फलों का राजा कहा जाता है।', { Mango: 'आम', Plum: 'आलूबुखारा', Cherry: 'चेरी', Pear: 'नाशपाती' }],
+  ['What do we use to dry our body after a bath?', 'नहाने के बाद शरीर पोंछने के लिए हम किसका उपयोग करते हैं?', 'Towel', ['Brush', 'Plate', 'Shoes'], 'A towel absorbs water and dries our skin.', 'तौलिए (Towel) से हम नहाने के बाद शरीर पोंछते हैं।', { Towel: 'तौलिया', Brush: 'ब्रश', Plate: 'प्लेट', Shoes: 'जूते' }],
+];
+
+export const CLASS2_Q_CH1_2: Question[] = [
+  ...buildChapterQuestions(1, S1, CH1_ITEMS),
+  ...buildChapterQuestions(2, S2, CH2_ITEMS),
+];

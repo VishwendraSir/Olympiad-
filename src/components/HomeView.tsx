@@ -64,16 +64,26 @@ export function HomeView({
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-7">
-      {/* Compact editorial hero */}
-      <section className="rounded-3xl border border-line bg-surface p-5 shadow-xs sm:p-7">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-2xl">
-            {/* Class 3 / 4 / 5 panel switcher */}
+      {/* Vibrant Purple & Orange Editorial Hero */}
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#4C1D95] via-[#7C3AED] to-[#EA580C] p-5 text-white shadow-[0_18px_45px_-20px_rgba(91,33,182,0.5)] sm:p-7">
+        {/* Soft decorative ambient glow circles */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-[#FB923C]/35 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 left-12 h-56 w-56 rounded-full bg-[#C084FC]/30 blur-3xl"
+        />
+
+        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="min-w-0 flex-1">
+            {/* Class 1 / 2 / 3 / 4 / 5 panel switcher */}
             <div className="mb-3.5 flex flex-wrap items-center gap-2">
               <div
                 role="tablist"
                 aria-label={language === 'hi' ? 'कक्षा चुनें' : 'Select class'}
-                className="inline-flex max-w-full items-center gap-1 rounded-xl border border-line bg-canvas p-1"
+                className="grid w-full grid-cols-2 gap-1 rounded-xl border border-white/25 bg-white/12 p-1 backdrop-blur-sm sm:inline-flex sm:w-auto sm:flex-wrap sm:items-center"
               >
                 {GRADE_LEVELS.map((grade) => {
                   const active = activeGrade === grade;
@@ -85,16 +95,16 @@ export function HomeView({
                       role="tab"
                       aria-selected={active}
                       onClick={() => onGradeChange(grade)}
-                      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-all sm:px-3.5 ${
+                      className={`inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all last:col-span-2 sm:px-3 sm:last:col-span-1 ${
                         active
-                          ? 'bg-teal text-white shadow-xs'
-                          : 'text-ink-secondary hover:bg-surface hover:text-ink'
+                          ? 'bg-white text-[#5B21B6] shadow-sm'
+                          : 'text-white/90 hover:bg-white/15 hover:text-white'
                       }`}
                     >
                       <span>{language === 'hi' ? `कक्षा ${grade}` : `Class ${grade}`}</span>
                       <span
                         className={`font-mono text-[10.5px] font-medium tabular-nums ${
-                          active ? 'text-white/85' : 'text-ink-muted'
+                          active ? 'text-[#EA580C]' : 'text-white/75'
                         }`}
                       >
                         {gCount}
@@ -105,7 +115,7 @@ export function HomeView({
               </div>
             </div>
 
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#FED7AA]">
               {language === 'hi' ? (
                 `कक्षा ${activeGrade} · IELO अंग्रेजी ओलंपियाड`
               ) : (
@@ -115,17 +125,17 @@ export function HomeView({
                 </>
               )}
             </p>
-            <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-white [text-wrap:balance] sm:text-4xl">
               {language === 'hi'
                 ? 'वंडर वर्ल्ड — द्विभाषी अभ्यास'
                 : 'Wonder World Bilingual Studio'}
             </h1>
             {language === 'both' && (
-              <p className="mt-1 font-hindi text-lg font-medium text-amber">
+              <p className="mt-1 font-hindi text-lg font-medium text-[#FFEDD5]">
                 वंडर वर्ल्ड — हिंदी और अंग्रेजी में कक्षा {activeGrade} ओलंपियाड अभ्यास
               </p>
             )}
-            <p className="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/90 sm:text-base">
               {language === 'hi'
                 ? `कक्षा ${activeGrade} के पाठ्यक्रम अनुसार ${overall.total} द्विभाषी प्रश्नों, ${studyCards.length} फ्लैशकार्ड्स, हिंदी अर्थों, तुरंत व्याख्या और OMR बबल शीट के साथ तैयारी करें।`
                 : activeGrade === 3
@@ -134,11 +144,11 @@ export function HomeView({
             </p>
 
             {/* Primary action bar */}
-            <div className="mt-5 flex flex-wrap items-center gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => onStartChapter(resumeMeta.id)}
-                className="inline-flex items-center gap-2 rounded-xl bg-teal px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-dark"
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#FB923C] to-[#EA580C] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_-6px_rgba(234,88,12,0.75)] ring-1 ring-white/25 transition-all hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <BookOpen className="h-4 w-4" />
                 <span>
@@ -157,9 +167,9 @@ export function HomeView({
                 <button
                   type="button"
                   onClick={onOpenScenes}
-                  className="inline-flex items-center gap-2 rounded-xl border border-amber/40 bg-amber-soft px-4 py-2.5 text-sm font-semibold text-amber transition-colors hover:bg-amber/15"
+                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-white/30 bg-white/15 px-3.5 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
-                  <Compass className="h-4 w-4" />
+                  <Compass className="h-4 w-4 text-[#FED7AA]" />
                   <span>
                     {progress.savedWords.length > 0
                       ? language === 'hi'
@@ -175,9 +185,9 @@ export function HomeView({
               <button
                 type="button"
                 onClick={onOpenLearn}
-                className="inline-flex items-center gap-2 rounded-xl border border-teal/35 bg-teal-soft px-4 py-2.5 text-sm font-semibold text-teal transition-colors hover:bg-teal/15"
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-white/30 bg-white/15 px-3.5 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                <Layers className="h-4 w-4" />
+                <Layers className="h-4 w-4 text-[#E9D5FF]" />
                 <span>
                   {language === 'hi'
                     ? `फ्लैशकार्ड (${studyCards.length})`
@@ -188,9 +198,9 @@ export function HomeView({
               <button
                 type="button"
                 onClick={() => onStartMixedQuiz(10)}
-                className="inline-flex items-center gap-2 rounded-xl border border-line-strong bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-surface-muted"
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-white px-3.5 py-2.5 text-sm font-semibold text-[#5B21B6] shadow-xs transition-colors hover:bg-[#FAF5FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                <Shuffle className="h-4 w-4 text-teal" />
+                <Shuffle className="h-4 w-4 text-[#EA580C]" />
                 <span>
                   {language === 'hi' ? '10 प्रश्न क्विज़' : '10-Q Mixed Quiz'}
                 </span>
@@ -200,7 +210,7 @@ export function HomeView({
                 <button
                   type="button"
                   onClick={onOpenReview}
-                  className="inline-flex items-center gap-2 rounded-xl border border-terracotta/30 bg-terracotta-soft px-4 py-2.5 text-sm font-semibold text-terracotta transition-colors hover:bg-terracotta/15"
+                  className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-[#FCA5A5]/60 bg-[#7F1D1D]/55 px-3.5 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-[#7F1D1D]/75"
                 >
                   <RotateCcw className="h-4 w-4" />
                   <span>
@@ -213,14 +223,14 @@ export function HomeView({
             </div>
           </div>
 
-          {/* Right compact mastery readout */}
-          <div className="grid shrink-0 grid-cols-3 gap-3 rounded-2xl border border-line bg-canvas p-4 sm:min-w-[300px]">
+          {/* Right crisp elevated white mastery readout */}
+          <div className="grid shrink-0 grid-cols-3 gap-3 rounded-2xl bg-white/95 p-4 text-ink shadow-[0_14px_34px_-14px_rgba(30,22,48,0.45)] backdrop-blur-md sm:min-w-[300px]">
             <div>
               <div className="flex items-center gap-1 text-xs font-medium text-ink-muted">
-                <Target className="h-3.5 w-3.5 text-teal" />
+                <Target className="h-3.5 w-3.5 text-[#7C3AED]" />
                 <span>{language === 'hi' ? 'हल किए' : 'Solved'}</span>
               </div>
-              <p className="mt-1 font-mono text-2xl font-bold text-ink tabular-nums">
+              <p className="mt-1 font-mono text-2xl font-bold text-[#4C1D95] tabular-nums">
                 {overall.answered}
                 <span className="text-sm font-medium text-ink-muted">
                   /{overall.total}
@@ -238,17 +248,17 @@ export function HomeView({
             </div>
             <div>
               <div className="flex items-center gap-1 text-xs font-medium text-ink-muted">
-                <Flame className="h-3.5 w-3.5 text-amber" />
+                <Flame className="h-3.5 w-3.5 text-[#EA580C]" />
                 <span>{language === 'hi' ? 'लगातार' : 'Streak'}</span>
               </div>
-              <p className="mt-1 font-mono text-2xl font-bold text-ink tabular-nums">
+              <p className="mt-1 font-mono text-2xl font-bold text-[#EA580C] tabular-nums">
                 {progress.currentStreak}
               </p>
             </div>
             <div className="col-span-3 pt-1">
-              <div className="h-2 w-full overflow-hidden rounded-full bg-line">
+              <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#EFE9F9]">
                 <div
-                  className="h-full rounded-full bg-teal transition-all duration-300"
+                  className="h-full rounded-full bg-gradient-to-r from-[#7C3AED] to-[#F97316] transition-all duration-300"
                   style={{ width: `${overall.completion}%` }}
                 />
               </div>
@@ -290,12 +300,20 @@ export function HomeView({
                 key={chapter.id}
                 type="button"
                 onClick={() => onStartChapter(chapter.id)}
-                className="group flex h-full flex-col justify-between rounded-2xl border border-line bg-surface p-5 text-left shadow-xs transition-all hover:-translate-y-0.5 hover:border-teal/50 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
+                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-line bg-surface p-5 pt-6 text-left shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#A855F7]/60 hover:shadow-[0_14px_30px_-14px_rgba(109,40,217,0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
               >
+                {/* Colorful chapter top accent bar */}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-[4px]"
+                  style={{
+                    background: `linear-gradient(90deg, ${chapter.accentHex}, #F97316)`,
+                  }}
+                />
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg font-mono text-sm font-bold text-white"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-xl font-mono text-sm font-bold text-white shadow-sm"
                       style={{ backgroundColor: chapter.accentHex }}
                     >
                       {String(chapter.id).padStart(2, '0')}
@@ -327,7 +345,7 @@ export function HomeView({
                   </p>
                 </div>
 
-                <div className="mt-5 pt-3 border-t border-line">
+                <div className="mt-5 border-t border-line pt-3">
                   <div className="flex items-center justify-between text-xs font-semibold tabular-nums">
                     <span className={isComplete ? 'text-emerald' : 'text-ink-secondary'}>
                       {stats.answered} / {stats.total}{' '}
@@ -344,10 +362,11 @@ export function HomeView({
                   </div>
                   <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-surface-muted">
                     <div
-                      className={`h-full rounded-full transition-all duration-300 ${
-                        isComplete ? 'bg-emerald' : 'bg-teal'
-                      }`}
-                      style={{ width: `${stats.completion}%` }}
+                      className="h-full rounded-full transition-all duration-300"
+                      style={{
+                        width: `${stats.completion}%`,
+                        backgroundColor: isComplete ? '#15803D' : chapter.accentHex,
+                      }}
                     />
                   </div>
                 </div>
@@ -402,7 +421,7 @@ export function HomeView({
           </div>
         </section>
       ) : (
-        <section className="mt-10 flex flex-col gap-3 rounded-2xl border border-teal/25 bg-teal-soft px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <section className="mt-10 flex flex-col gap-3 rounded-2xl border border-[#D8B4FE] bg-gradient-to-r from-[#F1EAFF] via-[#FDF2F8] to-[#FFF0E5] px-5 py-4 shadow-xs sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="font-display text-base font-bold text-ink">
               {language === 'hi'
@@ -415,18 +434,18 @@ export function HomeView({
                 : `Mix questions from all ${overall.total} items across every workbook topic in timed OMR mode.`}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => onStartMixedQuiz(20)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-teal px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-teal-dark"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#6D28D9] to-[#9333EA] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-all hover:brightness-105"
             >
               {language === 'hi' ? '20 प्रश्न टेस्ट →' : '20-Q Mock Test →'}
             </button>
             <button
               type="button"
               onClick={() => onStartMixedQuiz(35)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-teal/35 bg-surface px-4 py-2 text-xs font-semibold text-teal transition-colors hover:bg-surface-muted"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#FB923C]/60 bg-white px-4 py-2 text-xs font-semibold text-[#EA580C] transition-colors hover:bg-[#FFF0E5]"
             >
               {language === 'hi' ? '35 प्रश्न टेस्ट' : '35-Q Full Test'}
             </button>

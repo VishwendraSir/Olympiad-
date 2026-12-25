@@ -6,28 +6,28 @@
   --font-hindi: "Noto Sans Devanagari", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-canvas: #FAF8F4;
+  --color-canvas: #F8F6FC;
   --color-surface: #FFFFFF;
-  --color-surface-muted: #F3EFE7;
-  --color-line: #E5DFD3;
-  --color-line-strong: #D1C9B9;
+  --color-surface-muted: #F2EEF9;
+  --color-line: #E5DDF2;
+  --color-line-strong: #D2C5E8;
 
-  --color-ink: #1F2421;
-  --color-ink-secondary: #4C534E;
-  --color-ink-muted: #6C736E;
+  --color-ink: #1E1630;
+  --color-ink-secondary: #4D4164;
+  --color-ink-muted: #6E6188;
 
-  --color-teal: #0F6B5E;
-  --color-teal-dark: #0B5349;
-  --color-teal-soft: #E9F5F2;
+  --color-teal: #6D28D9;
+  --color-teal-dark: #5B21B6;
+  --color-teal-soft: #F1EAFF;
 
-  --color-amber: #B45F06;
-  --color-amber-soft: #FDF3E2;
+  --color-amber: #EA580C;
+  --color-amber-soft: #FFF0E5;
 
   --color-emerald: #15803D;
   --color-emerald-soft: #ECFDF3;
 
-  --color-terracotta: #C2410C;
-  --color-terracotta-soft: #FFF1EC;
+  --color-terracotta: #DC2626;
+  --color-terracotta-soft: #FEF2F2;
 }
 
 @layer base {
@@ -43,8 +43,12 @@
     margin: 0;
     min-height: 100vh;
     background-color: var(--color-canvas);
-    background-image: radial-gradient(rgba(15, 107, 94, 0.045) 1px, transparent 1px);
-    background-size: 24px 24px;
+    background-image:
+      radial-gradient(at 8% 0%, rgba(124, 58, 237, 0.08) 0px, transparent 42%),
+      radial-gradient(at 92% 4%, rgba(249, 115, 22, 0.08) 0px, transparent 40%),
+      radial-gradient(rgba(109, 40, 217, 0.045) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 24px 24px;
+    background-repeat: no-repeat, no-repeat, repeat;
   }
 
   h1, h2, h3, h4 {

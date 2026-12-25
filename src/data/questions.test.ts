@@ -5,6 +5,12 @@ import {
   ALL_GRADES_STUDY_CARDS,
   ALL_QUESTIONS,
   CHAPTERS,
+  CLASS1_CHAPTERS,
+  CLASS1_QUESTIONS,
+  CLASS1_STUDY_CARDS,
+  CLASS2_CHAPTERS,
+  CLASS2_QUESTIONS,
+  CLASS2_STUDY_CARDS,
   CLASS4_CHAPTERS,
   CLASS4_QUESTIONS,
   CLASS4_STUDY_CARDS,
@@ -16,7 +22,66 @@ import {
   getQuestionsForChapter,
 } from './index';
 
-describe('Wonder World Class 3, 4 & 5 dataset integrity', () => {
+describe('Wonder World Class 1, 2, 3, 4 & 5 dataset integrity', () => {
+  it('contains complete Class 1 syllabus (600 unique Qs, 50 per chapter, 24 cards)', () => {
+    assert.equal(CLASS1_CHAPTERS.length, 12);
+    assert.equal(CLASS1_CHAPTERS.filter((c) => c.available).length, 12);
+    assert.equal(CLASS1_QUESTIONS.length, 600);
+    assert.equal(CLASS1_STUDY_CARDS.length, 24);
+    assert.equal(new Set(CLASS1_STUDY_CARDS.map((c) => c.chapterId)).size, 12);
+
+    const keyCounts: Record<string, number> = { A: 0, B: 0, C: 0, D: 0 };
+    for (let ch = 1; ch <= 12; ch++) {
+      const chQs = getQuestionsForChapter(ch, 1);
+      assert.equal(chQs.length, 50, `Class 1 Ch ${ch}`);
+      const signatures = new Set<string>();
+      for (const q of chQs) {
+        const correctOpt = q.options.find((o) => o.key === q.correctKey)?.text ?? '';
+        const sig = `${q.promptEn.trim().toLowerCase()}|${correctOpt.trim().toLowerCase()}`;
+        assert.equal(
+          signatures.has(sig),
+          false,
+          `Duplicate question in Class 1 Ch ${ch}: ${sig}`,
+        );
+        signatures.add(sig);
+        keyCounts[q.correctKey] = (keyCounts[q.correctKey] ?? 0) + 1;
+      }
+    }
+    for (const k of ['A', 'B', 'C', 'D']) {
+      assert.ok(keyCounts[k] >= 100, `Unbalanced Class 1 answer key ${k}: ${keyCounts[k]}`);
+    }
+  });
+
+  it('contains complete Class 2 syllabus (600 unique Qs, 50 per chapter, 24 cards)', () => {
+    assert.equal(CLASS2_CHAPTERS.length, 12);
+    assert.equal(CLASS2_CHAPTERS.filter((c) => c.available).length, 12);
+    assert.equal(CLASS2_QUESTIONS.length, 600);
+    assert.equal(CLASS2_STUDY_CARDS.length, 24);
+    assert.equal(new Set(CLASS2_STUDY_CARDS.map((c) => c.chapterId)).size, 12);
+
+    const keyCounts: Record<string, number> = { A: 0, B: 0, C: 0, D: 0 };
+    for (let ch = 1; ch <= 12; ch++) {
+      const chQs = getQuestionsForChapter(ch, 2);
+      assert.equal(chQs.length, 50, `Class 2 Ch ${ch}`);
+      const signatures = new Set<string>();
+      for (const q of chQs) {
+        const correctOpt = q.options.find((o) => o.key === q.correctKey)?.text ?? '';
+        const sig = `${q.promptEn.trim().toLowerCase()}|${correctOpt.trim().toLowerCase()}`;
+        assert.equal(
+          signatures.has(sig),
+          false,
+          `Duplicate question in Class 2 Ch ${ch}: ${sig}`,
+        );
+        signatures.add(sig);
+        keyCounts[q.correctKey] = (keyCounts[q.correctKey] ?? 0) + 1;
+      }
+    }
+    // Every key A/B/C/D should be well-represented (at least 100 each out of 600)
+    for (const k of ['A', 'B', 'C', 'D']) {
+      assert.ok(keyCounts[k] >= 100, `Unbalanced answer key ${k}: ${keyCounts[k]}`);
+    }
+  });
+
   it('contains exact Class 3 workbook + bonus counts across all 12 chapters (760 total)', () => {
     assert.equal(ALL_QUESTIONS.length, 760);
     assert.equal(getQuestionsForChapter(1, 3).length, 65);
@@ -50,8 +115,8 @@ describe('Wonder World Class 3, 4 & 5 dataset integrity', () => {
       assert.equal(getQuestionsForChapter(ch, 5).length, 20, `Class 5 Ch ${ch}`);
     }
 
-    assert.equal(ALL_GRADES_QUESTIONS.length, 1240);
-    assert.equal(ALL_GRADES_STUDY_CARDS.length, 117);
+    assert.equal(ALL_GRADES_QUESTIONS.length, 2440);
+    assert.equal(ALL_GRADES_STUDY_CARDS.length, 165);
   });
 
   it('has 12 Table of Contents chapters with all 12 available for Class 3', () => {
@@ -60,7 +125,7 @@ describe('Wonder World Class 3, 4 & 5 dataset integrity', () => {
     assert.equal(CHAPTERS.filter((c) => !c.available).length, 0);
   });
 
-  it('validates unique IDs, valid keys, passages, and bilingual text on all 1,240 questions', () => {
+  it('validates unique IDs, valid keys, passages, and bilingual text on all 2,440 questions', () => {
     const ids = new Set<string>();
     const chapterNumbers = new Set<string>();
     for (const q of ALL_GRADES_QUESTIONS) {
@@ -94,6 +159,8 @@ describe('Wonder World Class 3, 4 & 5 dataset integrity', () => {
       assert.ok(card.backEn.trim().length > 0);
       assert.ok(card.backHi.trim().length > 0);
     }
+    assert.equal(new Set(CLASS1_STUDY_CARDS.map((c) => c.chapterId)).size, 12);
+    assert.equal(new Set(CLASS2_STUDY_CARDS.map((c) => c.chapterId)).size, 12);
     assert.equal(new Set(STUDY_CARDS.map((c) => c.chapterId)).size, 12);
     assert.equal(new Set(CLASS4_STUDY_CARDS.map((c) => c.chapterId)).size, 12);
     assert.equal(new Set(CLASS5_STUDY_CARDS.map((c) => c.chapterId)).size, 12);

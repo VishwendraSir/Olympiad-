@@ -41,8 +41,8 @@ export function SyllabusView({
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-7 sm:px-6 sm:py-10">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal">
             {activeGrade === 3
               ? 'IELO Practice Book · Class 3 · TheEduSphere'
@@ -67,7 +67,7 @@ export function SyllabusView({
         <div
           role="tablist"
           aria-label={language === 'hi' ? 'कक्षा चुनें' : 'Select class'}
-          className="inline-flex self-start rounded-xl border border-line bg-surface p-1 shadow-xs sm:self-auto"
+          className="grid w-full grid-cols-2 gap-1 self-start rounded-xl border border-line bg-surface p-1 shadow-xs sm:inline-flex sm:w-auto sm:shrink-0 sm:flex-nowrap sm:self-auto"
         >
           {GRADE_LEVELS.map((grade) => {
             const active = activeGrade === grade;
@@ -79,7 +79,7 @@ export function SyllabusView({
                 role="tab"
                 aria-selected={active}
                 onClick={() => onGradeChange(grade)}
-                className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
+                className={`inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all last:col-span-2 sm:px-3 sm:last:col-span-1 ${
                   active
                     ? 'bg-teal text-white shadow-xs'
                     : 'text-ink-secondary hover:bg-surface-muted hover:text-ink'
@@ -210,6 +210,153 @@ export function SyllabusView({
               : `Quick Grammar Cheat-Sheet (Class ${activeGrade})`}
           </h2>
         </div>
+
+        {activeGrade === 1 && (
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs">
+              <h3 className="font-display text-base font-bold text-teal">
+                {language === 'hi' ? '5 स्वर (Vowels) और A / An' : '5 Vowels & A / An'}
+              </h3>
+              <ul className="mt-3 space-y-1.5 text-xs text-ink-secondary">
+                <li>
+                  <strong className="text-ink">Vowels:</strong>{' '}
+                  <span className="font-mono text-ink">A, E, I, O, U</span> (26 letters total)
+                </li>
+                <li>
+                  <strong className="text-ink">An</strong> — {language === 'hi' ? 'स्वर से शुरू:' : 'vowel sound:'}{' '}
+                  <span className="font-mono text-ink">an apple, an egg, an owl</span>
+                </li>
+                <li>
+                  <strong className="text-ink">A</strong> — {language === 'hi' ? 'व्यंजन से शुरू:' : 'consonant sound:'}{' '}
+                  <span className="font-mono text-ink">a ball, a cat, a kite</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs">
+              <h3 className="font-display text-base font-bold text-amber">
+                {language === 'hi' ? 'एक और अनेक (One & Many)' : 'One & Many Pairs'}
+              </h3>
+              <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 font-mono text-xs text-ink">
+                <span>cat → cats</span>
+                <span>bus → buses</span>
+                <span>box → boxes</span>
+                <span>mango → mangoes</span>
+                <span>child → children</span>
+                <span>tooth → teeth</span>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs">
+              <h3 className="font-display text-base font-bold text-emerald">
+                {language === 'hi' ? 'He / She / It व This / That' : 'He / She / It & Pointing Words'}
+              </h3>
+              <ul className="mt-3 space-y-1.5 text-xs text-ink-secondary">
+                <li><strong className="text-ink">He</strong> (boy) · <strong className="text-ink">She</strong> (girl) · <strong className="text-ink">It</strong> (thing/animal)</li>
+                <li><strong className="text-ink">Near:</strong> <span className="font-mono text-ink">This (1) · These (many)</span></li>
+                <li><strong className="text-ink">Far:</strong> <span className="font-mono text-ink">That (1) · Those (many)</span></li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs">
+              <h3 className="font-display text-base font-bold text-teal">
+                {language === 'hi' ? 'Is / Am / Are और स्थान शब्द' : 'Is / Am / Are & Position Words'}
+              </h3>
+              <ul className="mt-3 space-y-1.5 text-xs text-ink-secondary">
+                <li><strong className="text-ink">I</strong> am / have · <strong className="text-ink">He/She/It</strong> is / has · <strong className="text-ink">We/They</strong> are / have</li>
+                <li><strong className="text-ink">Place:</strong> <span className="font-mono text-ink">in, on, under, near, behind, over</span></li>
+                <li><strong className="text-ink">Sentence:</strong> Capital letter + <span className="font-mono text-ink">(.)</span> or <span className="font-mono text-ink">(?)</span></li>
+              </ul>
+            </div>
+          </div>
+        )}
+
+        {activeGrade === 2 && (
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs">
+              <h3 className="font-display text-base font-bold text-teal">
+                {language === 'hi' ? 'स्वर (Vowels) और A / An / The' : 'Vowels & A / An / The'}
+              </h3>
+              <ul className="mt-3 space-y-1.5 text-xs text-ink-secondary">
+                <li>
+                  <strong className="text-ink">5 Vowels:</strong>{' '}
+                  <span className="font-mono text-ink">A, E, I, O, U</span> (21 Consonants)
+                </li>
+                <li>
+                  <strong className="text-ink">An</strong> — {language === 'hi' ? 'स्वर ध्वनि:' : 'vowel sound:'}{' '}
+                  <span className="font-mono text-ink">an apple, an owl, an hour</span>
+                </li>
+                <li>
+                  <strong className="text-ink">A</strong> — {language === 'hi' ? 'व्यंजन ध्वनि:' : 'consonant sound:'}{' '}
+                  <span className="font-mono text-ink">a book, a kite, a uniform</span>
+                </li>
+                <li>
+                  <strong className="text-ink">The</strong> — {language === 'hi' ? 'अनोखी/खास वस्तुएँ:' : 'unique things:'}{' '}
+                  <span className="font-mono text-ink">the Sun, the Moon, the sky</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs">
+              <h3 className="font-display text-base font-bold text-amber">
+                {language === 'hi' ? 'एकवचन → बहुवचन नियम' : 'One → Many Rules'}
+              </h3>
+              <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 font-mono text-xs text-ink">
+                <span>book → books</span>
+                <span>bus → buses</span>
+                <span>baby → babies</span>
+                <span>leaf → leaves</span>
+                <span>child → children</span>
+                <span>tooth → teeth</span>
+                <span>mouse → mice</span>
+                <span>sheep → sheep</span>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs">
+              <h3 className="font-display text-base font-bold text-emerald">
+                {language === 'hi' ? 'Is / Am / Are और Has / Have' : 'Helping Verbs'}
+              </h3>
+              <ul className="mt-3 space-y-1.5 text-xs text-ink-secondary">
+                <li>
+                  <strong className="text-ink">I</strong> → <span className="font-mono text-ink">am / was / have</span>
+                </li>
+                <li>
+                  <strong className="text-ink">He / She / It</strong> → <span className="font-mono text-ink">is / was / has</span>
+                </li>
+                <li>
+                  <strong className="text-ink">We / You / They</strong> → <span className="font-mono text-ink">are / were / have</span>
+                </li>
+                <li>
+                  <strong className="text-ink">Near / Far:</strong> <span className="font-mono text-ink">this–these · that–those</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-line bg-surface p-5 shadow-xs">
+              <h3 className="font-display text-base font-bold text-teal">
+                {language === 'hi' ? 'वाक्य, विराम चिह्न व स्थान शब्द' : 'Sentences & Position Words'}
+              </h3>
+              <ul className="mt-3 space-y-1.5 text-xs text-ink-secondary">
+                <li>
+                  <strong className="text-ink">Statement</strong> → full stop (<span className="font-mono text-ink">.</span>) ·{' '}
+                  <strong className="text-ink">Question</strong> → (<span className="font-mono text-ink">?</span>)
+                </li>
+                <li>
+                  <strong className="text-ink">and</strong> ({language === 'hi' ? 'और' : 'add'}) ·{' '}
+                  <strong className="text-ink">but</strong> ({language === 'hi' ? 'लेकिन' : 'opposite'}) ·{' '}
+                  <strong className="text-ink">or</strong> ({language === 'hi' ? 'या' : 'choice'})
+                </li>
+                <li>
+                  <strong className="text-ink">Place:</strong> <span className="font-mono text-ink">in, on, under, over, behind, near, between</span>
+                </li>
+                <li>
+                  <strong className="text-ink">Time:</strong> <span className="font-mono text-ink">at 7 o&apos;clock · on Sunday · in May</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        )}
 
         {activeGrade === 3 && (
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
